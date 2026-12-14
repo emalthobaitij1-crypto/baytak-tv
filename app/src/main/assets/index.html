@@ -57,13 +57,12 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-cont
 </style>
 <style>
 #bgArt{position:fixed;inset:0;z-index:0;overflow:hidden;display:none;background:#000}
-#bgArt .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 90s ease-in-out infinite alternate;transition:opacity 1.5s}
+#bgArt .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s}
 #bgArt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.12) 30%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.78) 100%)}
 body.art #bgArt{display:block}
-body.art #app{z-index:1;--ink:#fff;--sub:rgba(255,255,255,.78);--card:rgba(10,10,14,.32);--line:rgba(255,255,255,.16);color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+body.art #app{z-index:1;--ink:#fff;--sub:rgba(255,255,255,.82);--card:rgba(12,14,22,.72);--line:rgba(255,255,255,.18);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 body.art #scene{display:none}
-body.art .card,body.art .prayers div,body.art .tools button{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-body.art .next{background:rgba(10,10,14,.38);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16)}
+body.art .next{background:rgba(12,14,22,.8);color:#fff;border:1px solid rgba(255,255,255,.18)}
 body.art .next h2{color:var(--acc)}
 body.art .prog{background:rgba(255,255,255,.18)}body.art .prog i{background:var(--acc)}
 body.art .clock small{color:rgba(255,255,255,.7)}
@@ -151,7 +150,7 @@ body.art #artName{display:block}
 </style>
 <style>
 #apps{display:flex;gap:clamp(8px,1vw,16px);overflow-x:auto;padding:4px 2px}
-#apps button{flex:none;width:clamp(120px,11vw,200px);border-radius:16px;border:1px solid var(--line);background:var(--card);padding:8px;cursor:pointer;display:grid;gap:6px;justify-items:center;font-weight:700;font-size:clamp(13px,1vw,17px);color:inherit;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#apps button{flex:none;width:clamp(120px,11vw,200px);border-radius:16px;border:1px solid var(--line);background:var(--card);padding:8px;cursor:pointer;display:grid;gap:6px;justify-items:center;font-weight:700;font-size:clamp(13px,1vw,17px);color:inherit}
 #apps img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:10px}
 #apps button:focus{outline:3px solid var(--acc);transform:scale(1.06)}
 </style>
@@ -183,8 +182,7 @@ body.art #artName{display:block}
 
 <style>
 #wall{position:fixed;inset:0;z-index:35;background:#000;overflow:hidden;cursor:none}
-#wall svg.sc{position:absolute;inset:0;width:100%;height:100%;animation:kb 60s ease-in-out infinite alternate;transition:opacity 1.5s}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
+#wall svg.sc{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.2s}
 #wall .ov{position:absolute;inset-inline-start:clamp(20px,3vw,56px);bottom:clamp(20px,3vw,56px);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55)}
 #wall .wc{font-size:clamp(64px,9vw,170px);font-weight:600;line-height:1;direction:ltr;text-align:end}
 #wall .wn{font-size:clamp(18px,1.8vw,32px);font-weight:700;margin-top:8px}
@@ -439,7 +437,7 @@ function showAdhan(k,at){
 }
 let wallOn=false,wallAt=0,wi=0,lastAct=Date.now();
 function playlist(){let l=SCENES.filter(s=>S.wCats[s[2]]);if(S.wCats.mine)l=l.concat(PHOTOS.map((p,i)=>['صورة '+N(i+1),null,'mine',p]));return l.length?l:SCENES}
-function paint(el,it){const [,svg,,img]=it;if(img){el.innerHTML='<img class="sc" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 60s ease-in-out infinite alternate">';el.firstChild.src=img}else el.innerHTML=`<svg class="sc" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg>`}
+function paint(el,it){const [,svg,,img]=it;if(img){el.innerHTML='<img class="sc" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';el.firstChild.src=img}else el.innerHTML=`<svg class="sc" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg>`}
 let hi=Math.floor(Math.random()*8),homeAt=0;
 function homeArt(i){document.body.classList.toggle('art',!!+S.art);if(!+S.art)return;const L=playlist();hi=(i+L.length)%L.length;paint($('bgArt'),L[hi]);$('artName').textContent=L[hi][0];homeAt=Date.now()}
 function showScene(i){const L=playlist();wi=(i+L.length)%L.length;const [n]=L[wi];paint($('wSc'),L[wi]);
