@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ثبيت جوي</title>
+<meta name="claude:search" content="ثبيت جوي: لعبة مسابقات عائلية بالعربي للتلفزيون تُلعب بالريموت. فيها أسئلة عامة، ولعبة برا السالفة، وخمن الدولة من التلميحات، مع نقاط لكل لاعب ولوحة صدارة. ألوان زاهية وخطوط كبيرة مثل برامج المسابقات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#063a5b;--bg2:#0a4d77;--card:#0f5d8c;--ink:#fff8ec;--soft:#bfe3f5;--hot:#ff6b4a;--sun:#ffd166;--ok:#3ddc84;--bad:#ff4d6d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.6vw,30px)/1.5 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:var(--card);border-radius:1em;padding:.7em 1.2em;transition:transform .12s,box-shadow .12s,background .12s}
+button:focus{outline:none}
+.f:focus,.f:hover{transform:scale(1.06);box-shadow:0 0 0 .22em var(--sun),0 .5em 1.4em #0007;position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{min-height:100vh;padding:clamp(14px,3vw,56px);display:flex;flex-direction:column;gap:clamp(12px,2vw,36px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+.logo{font-size:clamp(34px,4.6vw,92px);color:var(--sun)}
+.logo span{color:var(--hot)}
+.hint{color:var(--soft);font-size:.8em}
+.row{display:flex;gap:clamp(8px,1.2vw,22px);flex-wrap:wrap}
+.hero{text-align:center;padding-top:clamp(6px,2vh,40px)}
+.hero h1{font-size:clamp(54px,9vw,200px);color:var(--sun);text-shadow:0 .06em 0 var(--hot),0 .14em .3em #0006;animation:bob 3s ease-in-out infinite}
+.hero p{margin:.2em 0 0;color:var(--soft);font-size:clamp(18px,2vw,40px)}
+@keyframes bob{50%{transform:translateY(-.06em) rotate(-1deg)}}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,44px);flex:1;align-items:stretch;padding-bottom:clamp(6px,2vh,30px)}
+.game{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:clamp(10px,1.6vw,34px);border-radius:1.6em;position:relative;overflow:hidden;min-height:clamp(220px,52vh,720px);box-shadow:inset 0 -.4em 0 #0003}
+.game::before{content:"";position:absolute;inset:-30% -30% auto auto;width:80%;aspect-ratio:1;border-radius:50%;background:#ffffff1a}
+.game h2{font-size:clamp(20px,3.2vw,68px);position:relative}
+.game p{margin:.3em 0 0;color:#fffe;font-size:clamp(12px,1.25vw,26px);position:relative}
+.game svg{width:82%;max-height:58%;flex:1;position:relative;transition:transform .3s}
+.game:focus svg,.game:hover svg{transform:scale(1.08) rotate(-3deg)}
+.g1{background:var(--hot)}.g2{background:#7c4dff}.g3{background:#00a389}
+.word,.turn,.bigav,.flag{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+.chip{display:flex;align-items:center;gap:.5em;padding:.45em 1em .45em .5em;border-radius:3em;background:var(--bg2);opacity:.45}
+.chip.on{opacity:1;background:var(--card)}
+.av{width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#06263b;flex:none}
+.chip b{font-size:.75em;color:var(--sun)}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(14px,2.4vw,40px)}
+.turn{font-size:clamp(40px,7vw,150px)}
+.bigav{width:clamp(90px,14vw,260px);height:clamp(90px,14vw,260px);border-radius:50%;display:grid;place-items:center;font:800 clamp(44px,7vw,130px) "Baloo Bhaijaan 2",sans-serif;color:#06263b}
+.q{font-size:clamp(26px,3.4vw,68px);text-align:center;max-width:28ch;margin-inline:auto}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,26px)}
+.opts button{font-size:clamp(20px,2.4vw,48px);padding:.7em .6em;font-weight:700}
+.opts button.right{background:var(--ok);color:#05301a}
+.opts button.wrong{background:var(--bad)}
+.bar{height:.5em;border-radius:1em;background:#ffffff22;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);width:100%;transition:width 1s linear}
+.who{display:flex;align-items:center;gap:.6em;font-weight:700}
+.score{color:var(--sun);font-weight:700}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.4vw,44px);flex:1;align-items:start}
+@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}}
+.clues{list-style:none;margin:0;padding:0;display:grid;gap:.6em}
+.clues li{background:var(--bg2);border-radius:1em;padding:.6em 1em;font-size:clamp(20px,2.2vw,44px);display:flex;gap:.6em;align-items:center}
+.clues li.lock{color:#ffffff55}
+.clues li em{font-style:normal;color:var(--sun);font-weight:700;flex:none}
+.flag{font-size:clamp(70px,12vw,240px);line-height:1}
+.word{font-size:clamp(48px,9vw,190px);color:var(--sun)}
+.out{color:var(--hot)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:clamp(10px,1.4vw,24px);width:100%}
+.grid button{font-size:clamp(20px,2.2vw,44px);font-weight:700;padding:1em .6em}
+.board{display:grid;gap:.6em;width:min(900px,100%)}
+.board div{display:flex;align-items:center;gap:.8em;background:var(--bg2);border-radius:1em;padding:.5em 1em;font-size:clamp(20px,2.4vw,46px)}
+.board div:first-child{background:var(--sun);color:#06263b}
+.board .pts{margin-inline-start:auto;font-weight:800}
+.go{background:var(--hot);font-weight:700;font-size:clamp(20px,2.4vw,46px);padding:.6em 1.6em}
+.ghost{background:transparent;box-shadow:inset 0 0 0 2px #ffffff44}
+.tot{display:flex;gap:1.4em;flex-wrap:wrap;color:var(--soft);font-size:.85em}
+.tot b{color:var(--ink)}
+</style>
+<div id="app"></div>
+
+<script>
+{
+const P=[['الأم','#ff8a6b'],['الأب','#5cc8ff'],['الأخ','#9be35a'],['الأخت','#ff9ad5']];
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('fq_'+k));return Array.isArray(v)&&v.length===d.length?v:d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('fq_'+k,JSON.stringify(v))}catch(e){}};
+const on=[1,1,1,1]; let tot=load('tot4',[0,0,0,0]);
+const app=document.getElementById('app');
+let T=null, backFn=null, G=null;
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const act=()=>P.map((p,i)=>i).filter(i=>on[i]);
+const av=(i,cls='av')=>`<span class="${cls}" style="background:${P[i][1]}">${P[i][0].replace('ال','')[0]}</span>`;
+let ac;
+const beep=(f,d=.15,t='sine',w=0)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+w);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+w+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+w);o.stop(ac.currentTime+w+d)}catch(e){}};
+const yay=()=>{beep(660,.12,'triangle');beep(880,.12,'triangle',.12);beep(1100,.2,'triangle',.24)};
+const boo=()=>{beep(220,.25,'sawtooth');beep(160,.35,'sawtooth',.2)};
+
+function view(html,back){clearInterval(T);T=null;backFn=back||null;app.innerHTML=html;const el=app.querySelector('[data-af]')||app.querySelector('.f');el&&el.focus()}
+function on_(sel,fn){app.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>fn(b)))}
+
+/* ---------- البيانات ---------- */
+const QS=[
+['ما عاصمة اليابان؟',['طوكيو','أوساكا','سيول','بكين']],
+['كم عدد أيام السنة الميلادية العادية؟',['365','360','366','355']],
+['ما أكبر كوكب في المجموعة الشمسية؟',['المشتري','زحل','الأرض','المريخ']],
+['ما أكبر محيط في العالم؟',['المحيط الهادئ','المحيط الأطلسي','المحيط الهندي','المحيط المتجمد']],
+['كم رجل للعنكبوت؟',['8','6','10','4']],
+['أي حيوان يُلقب بسفينة الصحراء؟',['الجمل','الحصان','الفيل','الغزال']],
+['كم عدد ألوان قوس قزح؟',['7','5','6','9']],
+['ما أسرع حيوان بري؟',['الفهد','الأسد','الحصان','الغزال']],
+['كم عدد أجزاء القرآن الكريم؟',['30','40','25','60']],
+['كم عدد سور القرآن الكريم؟',['114','110','120','99']],
+['ما أطول سورة في القرآن الكريم؟',['البقرة','آل عمران','النساء','الكهف']],
+['ما الغاز الذي نتنفسه لنعيش؟',['الأكسجين','الهيدروجين','النيتروجين','الهيليوم']],
+['ما عاصمة مصر؟',['القاهرة','الإسكندرية','الجيزة','أسوان']],
+['كم لاعب لكل فريق داخل ملعب كرة القدم؟',['11','10','9','12']],
+['ما أعلى جبل في العالم؟',['إيفرست','كليمنجارو','الألب','جبل السودة']],
+['كم ضلع للشكل السداسي؟',['6','5','8','7']],
+['ما أكبر صحراء رملية في المملكة؟',['الربع الخالي','النفود','الدهناء','صحراء سيناء']],
+['ما عملة اليابان؟',['الين','اليوان','الوون','الروبية']],
+['من أي مادة يُصنع الزجاج أساسًا؟',['الرمل','الملح','الحديد','البلاستيك']],
+['كم قلب للأخطبوط؟',['3','1','2','4']],
+['أي كوكب يُسمى الكوكب الأحمر؟',['المريخ','الزهرة','عطارد','المشتري']],
+['ما أكبر عضو في جسم الإنسان؟',['الجلد','الكبد','القلب','الرئة']],
+['كم عدد الحروف العربية؟',['28','26','29','30']],
+['ما عاصمة فرنسا؟',['باريس','ليون','روما','مدريد']],
+['ما أكبر حيوان في العالم؟',['الحوت الأزرق','الفيل','القرش الأبيض','الزرافة']],
+['كم حاصل 7 × 8؟',['56','54','63','48']],
+['كم حاصل 12 × 12؟',['144','124','122','132']],
+['في أي قارة تقع البرازيل؟',['أمريكا الجنوبية','أفريقيا','أمريكا الشمالية','أوروبا']],
+['من ماذا تصنع النحلة العسل؟',['رحيق الأزهار','أوراق الشجر','الماء والسكر','حبوب القمح']],
+['ما أقرب نجم إلى الأرض؟',['الشمس','القمر','سهيل','الشعرى']],
+['كم عدد قارات العالم؟',['7','5','6','8']],
+['ما عاصمة المملكة العربية السعودية؟',['الرياض','جدة','مكة المكرمة','الدمام']],
+['عند كم درجة مئوية يغلي الماء عند سطح البحر؟',['100','90','120','80']],
+['أي واحد من هذول ليس فاكهة؟',['البطاطس','التفاح','الموز','العنب']],
+['كم ساعة في اليوم؟',['24','12','20','36']],
+['أي حيوان يقدر يغير لونه؟',['الحرباء','الضفدع','السلحفاة','الأرنب']],
+['ما أكبر دولة في العالم مساحةً؟',['روسيا','كندا','الصين','أمريكا']],
+['ما أقصر شهر في السنة الميلادية؟',['فبراير','أبريل','يونيو','نوفمبر']],
+['كم عدد الصلوات المفروضة في اليوم؟',['5','3','4','6']],
+['ما عاصمة الإمارات؟',['أبوظبي','دبي','الشارقة','العين']],
+['أي طائر ما يطير ويعيش في القطب الجنوبي؟',['البطريق','النعامة','البجعة','الصقر']],
+['وش اسم الجهاز اللي يقيس الحرارة؟',['الترمومتر','البارومتر','الميكروسكوب','البوصلة']],
+['أي حيوان عنقه هو الأطول؟',['الزرافة','الجمل','الحصان','النعامة']],
+['في أي مدينة يقع المسجد النبوي؟',['المدينة المنورة','مكة المكرمة','الطائف','ينبع']],
+['أي لون نحصل عليه إذا خلطنا الأزرق مع الأصفر؟',['الأخضر','البنفسجي','البرتقالي','البني']],
+['كم ثانية في الدقيقة؟',['60','100','30','90']],
+['ما المدينة اللي فيها برج خليفة؟',['دبي','الدوحة','الكويت','أبوظبي']],
+['أي واحد من هذول من الثدييات؟',['الدلفين','القرش','السلمون','التونة']],
+['كم عدد أصابع اليدين والرجلين مع بعض؟',['20','10','18','24']],
+['ما عاصمة إيطاليا؟',['روما','ميلانو','البندقية','نابولي']],
+['ما عاصمة تركيا؟',['أنقرة','إسطنبول','إزمير','أنطاليا']],
+['ما عاصمة المغرب؟',['الرباط','الدار البيضاء','مراكش','فاس']],
+['ما عاصمة الأردن؟',['عمّان','إربد','العقبة','الزرقاء']],
+['كم عدد أركان الإسلام؟',['5','4','6','7']],
+['كم عدد أركان الإيمان؟',['6','5','7','4']],
+['في أي شهر يصوم المسلمون؟',['رمضان','شعبان','شوال','رجب']],
+['ما أول سورة في القرآن الكريم؟',['الفاتحة','البقرة','الإخلاص','الناس']],
+['ما آخر سورة في القرآن الكريم؟',['الناس','الفلق','الإخلاص','الكوثر']],
+['كم ركعة في صلاة الفجر؟',['2','3','4','1']],
+['ما أول شهر في السنة الهجرية؟',['محرم','رمضان','صفر','ذو الحجة']],
+['كم شهر في السنة الهجرية؟',['12','10','13','11']],
+['ما أقرب كوكب إلى الشمس؟',['عطارد','الزهرة','المريخ','الأرض']],
+['كم عدد كواكب المجموعة الشمسية؟',['8','9','7','10']],
+['أي كوكب حوله حلقات واضحة؟',['زحل','المريخ','عطارد','الأرض']],
+['ما أصلب مادة طبيعية؟',['الألماس','الحديد','الذهب','الصخر']],
+['كم عظمة في جسم الإنسان البالغ؟',['206','300','180','250']],
+['كم سن عند الإنسان البالغ عادةً؟',['32','28','36','24']],
+['أي عضو يضخ الدم في الجسم؟',['القلب','الرئة','الكبد','المعدة']],
+['أي حيوان يُلقب بملك الغابة؟',['الأسد','النمر','الفيل','الذئب']],
+['صغير الأسد وش يسمى؟',['شبل','جرو','حُوار','مُهر']],
+['صغير الجمل وش يسمى؟',['حُوار','عجل','شبل','جدي']],
+['صغير الحصان وش يسمى؟',['مُهر','حُوار','شبل','حمل']],
+['كم رجل للحشرة؟',['6','8','4','10']],
+['أي حيوان يتنفس بالخياشيم؟',['السمكة','الدلفين','الحوت','الفقمة']],
+['أي حيوان ينام فصل الشتاء كله تقريبًا؟',['الدب','الأسد','الحصان','الجمل']],
+['ما أسرع طائر في العالم؟',['الشاهين','النسر','الحمامة','النعامة']],
+['أي فاكهة بذورها على قشرتها من برا؟',['الفراولة','التفاح','البطيخ','المشمش']],
+['من أي نبات يُصنع السكر غالبًا؟',['قصب السكر','القمح','الأرز','الذرة']],
+['كم سنة في القرن؟',['100','10','50','1000']],
+['كم سنة في العقد؟',['10','100','12','5']],
+['كم حاصل 9 × 9؟',['81','72','99','89']],
+['كم ناتج 100 ÷ 4؟',['25','20','40','50']],
+['كم ناتج 15 + 27؟',['42','32','43','52']],
+['أي شكل ما له زوايا؟',['الدائرة','المربع','المثلث','المستطيل']],
+['ما أكبر قارة في العالم؟',['آسيا','أفريقيا','أوروبا','أمريكا الشمالية']],
+['ما أكبر جزيرة في العالم؟',['جرينلاند','مدغشقر','بورنيو','آيسلندا']],
+['على أي بحر تطل جدة؟',['البحر الأحمر','الخليج العربي','البحر المتوسط','بحر العرب']],
+['أي مدينة تُلقب بعروس البحر الأحمر؟',['جدة','ينبع','جازان','العقبة']],
+['في أي منطقة تقع مدينة أبها؟',['عسير','الباحة','جازان','نجران']],
+['أي مدينة سعودية مشهورة بالورد؟',['الطائف','أبها','تبوك','حائل']],
+['ما عملة المملكة العربية السعودية؟',['الريال','الدينار','الدرهم','الجنيه']],
+['كم لون في علم المملكة؟',['2','3','1','4']],
+['كم لاعب لكل فريق داخل ملعب كرة السلة؟',['5','6','7','11']],
+['كل كم سنة تُقام بطولة كأس العالم؟',['4','2','3','5']],
+['كم دقيقة وقت مباراة كرة القدم الأصلي؟',['90','60','80','120']],
+['أي رياضة تُلعب بمضرب وريشة؟',['البادمنتون','التنس','البيسبول','الجولف']],
+['ما اللغة الرسمية في البرازيل؟',['البرتغالية','الإسبانية','الإنجليزية','الفرنسية']],
+['ما اللغة الرسمية في المكسيك؟',['الإسبانية','البرتغالية','الإنجليزية','الإيطالية']],
+['كم لون في إشارة المرور؟',['3','2','4','5']],
+['إذا خلطنا الأحمر مع الأبيض وش يطلع؟',['الوردي','البرتقالي','البنفسجي','الرمادي']],
+['وش الجهاز اللي اخترعه جراهام بيل؟',['الهاتف','المصباح','الراديو','التلفزيون']],
+['مين أول إنسان مشى على القمر؟',['نيل آرمسترونغ','يوري غاغارين','أينشتاين','نيوتن']],
+['أي حيوان مشهور بالقفز ويعيش في أستراليا؟',['الكنغر','الأرنب','الضفدع','الغزال']],
+['أي فصل من فصول السنة يجي بعد الصيف؟',['الخريف','الربيع','الشتاء','الصيف مرة ثانية']]
+];
+const CT=[
+['مصر','🇪🇬',['تقع في قارة أفريقيا','يمر فيها نهر النيل','فيها الأهرامات وأبو الهول','عاصمتها القاهرة']],
+['اليابان','🇯🇵',['دولة جزر في شرق آسيا','مشهورة بالسوشي والأنمي','فيها جبل فوجي','عاصمتها طوكيو']],
+['فرنسا','🇫🇷',['دولة في غرب أوروبا','مشهورة بالكرواسون والعطور','فيها برج إيفل','عاصمتها باريس']],
+['البرازيل','🇧🇷',['أكبر دولة في أمريكا الجنوبية','فازت بكأس العالم 5 مرات','فيها أكبر جزء من غابات الأمازون','عاصمتها برازيليا']],
+['إيطاليا','🇮🇹',['شكلها على الخريطة مثل الجزمة','أصل البيتزا والمكرونة','فيها برج بيزا المائل','عاصمتها روما']],
+['الهند','🇮🇳',['من أكثر دول العالم سكانًا','مشهورة بالبهارات والكاري','فيها تاج محل','عاصمتها نيودلهي']],
+['الصين','🇨🇳',['دولة كبيرة في شرق آسيا','موطن حيوان الباندا','فيها سور عظيم طويل','عاصمتها بكين']],
+['تركيا','🇹🇷',['جزء منها في آسيا وجزء في أوروبا','مشهورة بالبقلاوة والشاي','فيها مضيق البوسفور','عاصمتها أنقرة']],
+['المغرب','🇲🇦',['دولة عربية في شمال أفريقيا','مشهورة بالطاجين والكسكس','فيها مدينة مراكش','عاصمتها الرباط']],
+['الأردن','🇯🇴',['دولة عربية بحرها الوحيد خليج العقبة','أكلتها الشعبية المنسف','فيها مدينة البتراء الوردية','عاصمتها عمّان']],
+['الكويت','🇰🇼',['دولة خليجية صغيرة','عاصمتها تحمل نفس اسمها','فيها أبراج مشهورة على البحر','جارتنا من الشمال الشرقي']],
+['الإمارات','🇦🇪',['دولة خليجية','تتكون من 7 إمارات','فيها أطول مبنى في العالم','عاصمتها أبوظبي']],
+['أستراليا','🇦🇺',['دولة وقارة في نفس الوقت','موطن حيوان الكنغر','فيها دار الأوبرا في سيدني','عاصمتها كانبرا']],
+['كندا','🇨🇦',['ثاني أكبر دولة في العالم مساحةً','مشهورة بشراب القيقب','فيها جزء من شلالات نياجرا','عاصمتها أوتاوا']],
+['أمريكا','🇺🇸',['تتكون من 50 ولاية','فيها هوليوود','فيها تمثال الحرية','عاصمتها واشنطن']],
+['بريطانيا','🇬🇧',['جزيرة في غرب أوروبا','مشهورة بالباص الأحمر بطابقين','فيها ساعة بيغ بن','عاصمتها لندن']],
+['إسبانيا','🇪🇸',['دولة أوروبية جنوب فرنسا','فيها ناديا ريال مدريد وبرشلونة','فيها قصر الحمراء في غرناطة','عاصمتها مدريد']],
+['ألمانيا','🇩🇪',['دولة في وسط أوروبا','مشهورة بسيارات مثل مرسيدس وبي إم دبليو','فيها بوابة براندنبورغ','عاصمتها برلين']],
+['روسيا','🇷🇺',['أكبر دولة في العالم مساحةً','مشهورة بالبرد ودمى الماتريوشكا','فيها الساحة الحمراء','عاصمتها موسكو']],
+['المكسيك','🇲🇽',['تقع جنوب أمريكا مباشرة','مشهورة بالتاكو والقبعة الكبيرة','فيها أهرامات المايا','عاصمتها مكسيكو سيتي']],
+['كوريا الجنوبية','🇰🇷',['دولة في شرق آسيا','منها شركتا سامسونج وهيونداي','أكلتها الشهيرة الكيمتشي','عاصمتها سيول']],
+['ماليزيا','🇲🇾',['دولة في جنوب شرق آسيا','فيها غابات استوائية كثيفة','فيها برجا بتروناس','عاصمتها كوالالمبور']],
+['سويسرا','🇨🇭',['دولة أوروبية ما لها بحر','مشهورة بالشوكولاتة والساعات','فيها جبال الألب','عاصمتها برن']],
+['اليونان','🇬🇷',['دولة في جنوب أوروبا فيها جزر كثيرة','بدأت فيها الألعاب الأولمبية','فيها معبد البارثينون','عاصمتها أثينا']],
+['عُمان','🇴🇲',['دولة خليجية تطل على بحر العرب','مشهورة باللبان والخنجر','فيها قلعة نزوى','عاصمتها مسقط']],
+['هولندا','🇳🇱',['دولة أوروبية أرضها منخفضة','مشهورة بطواحين الهواء','مشهورة بزهور التوليب','عاصمتها أمستردام']],
+['كينيا','🇰🇪',['دولة في شرق أفريقيا','مشهورة برحلات السفاري','عدّاؤوها أبطال في الماراثون','عاصمتها نيروبي']],
+['تايلاند','🇹🇭',['دولة في جنوب شرق آسيا','الفيل رمز وطني فيها','مشهورة بالمعابد الذهبية','عاصمتها بانكوك']],
+['الأرجنتين','🇦🇷',['دولة في أمريكا الجنوبية','مشهورة برقصة التانغو','منها اللاعب ميسي','عاصمتها بوينس آيرس']],
+['قطر','🇶🇦',['شبه جزيرة خليجية','استضافت كأس العالم 2022','حدودها البرية الوحيدة مع السعودية','عاصمتها الدوحة']],
+['البحرين','🇧🇭',['دولة خليجية عبارة عن جزر','يربطها بالمملكة جسر الملك فهد','مشهورة قديمًا باللؤلؤ','عاصمتها المنامة']]
+];
+const BS={
+'أكلات':['كبسة','مندي','بيتزا','برجر','شاورما','مطبق','جريش','سليق','مكرونة','سمبوسة'],
+'حيوانات':['أسد','فيل','زرافة','قطة','جمل','دلفين','نمر','حصان','بطريق','قرد'],
+'أماكن':['مطار','مستشفى','مدرسة','مول','حديقة','بحر','مطعم','مسجد','ملعب','سوبرماركت'],
+'أغراض البيت':['ثلاجة','كنب','مكيف','تلفزيون','غسالة','سرير','مرآة','فرن','مكنسة','دولاب'],
+'مهن':['طبيب','معلم','طيار','طباخ','مهندس','ممرض','نجار','رجل إطفاء','رسام','مصور'],
+'رياضات':['كرة قدم','سباحة','تنس','كرة سلة','بولينج','ركوب خيل','تزلج','كاراتيه','جري','دراجات'],
+'مواصلات':['سيارة','طيارة','قطار','سفينة','دراجة','حافلة','مترو','تاكسي','هليكوبتر','قارب'],
+'فواكه وخضار':['تفاح','موز','بطيخ','فراولة','مانجو','طماطم','خيار','جزر','عنب','برتقال'],
+'ملابس وإكسسوارات':['ثوب','شماغ','عباية','جزمة','نظارة','ساعة','جاكيت','شنطة','طاقية','فستان'],
+'حلويات':['كنافة','بسبوسة','آيسكريم','كيك','دونات','شوكولاتة','لقيمات','معمول','بقلاوة','كريم كراميل']
+};
+
+/* ---------- الرئيسية ---------- */
+const ART={
+q:`<svg viewBox="0 0 200 170"><g fill="#ffd166"><path d="M28 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M172 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><circle cx="170" cy="120" r="5"/></g><path d="M48 22h104a24 24 0 0 1 24 24v58a24 24 0 0 1-24 24h-44l-30 28 6-28h-36a24 24 0 0 1-24-24v-58a24 24 0 0 1 24-24z" fill="#fff"/><text x="100" y="112" font-size="96" text-anchor="middle" fill="#ff6b4a" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800">؟</text><circle cx="40" cy="150" r="14" fill="#06263b" opacity=".25"/><g transform="translate(150 150)"><circle r="16" fill="#ffd166"/><text y="7" font-size="20" text-anchor="middle" fill="#06263b" font-weight="800" font-family="Tajawal">+10</text></g></svg>`,
+b:`<svg viewBox="0 0 200 170"><g stroke="#06263b" stroke-width="3"><circle cx="45" cy="70" r="26" fill="#ffd8a8"/><circle cx="100" cy="58" r="26" fill="#ffd8a8"/><circle cx="155" cy="70" r="26" fill="#ffd8a8"/></g><g fill="#06263b"><circle cx="37" cy="66" r="3.5"/><circle cx="53" cy="66" r="3.5"/><circle cx="147" cy="66" r="3.5"/><circle cx="163" cy="66" r="3.5"/></g><path d="M36 80q9 7 18 0M146 80q9 7 18 0" stroke="#06263b" stroke-width="3" fill="none"/><rect x="80" y="48" width="40" height="13" rx="6" fill="#06263b"/><path d="M90 72q10-5 20 0" stroke="#06263b" stroke-width="3" fill="none"/><path d="M10 160q35-55 70 0zM65 160q35-62 70 0zM120 160q35-55 70 0z" fill="#fff"/><g transform="translate(100 18)"><circle r="16" fill="#ff6b4a"/><text y="8" font-size="24" text-anchor="middle" fill="#fff" font-weight="800" font-family="Baloo Bhaijaan 2">؟</text></g></svg>`,
+c:`<svg viewBox="0 0 200 170"><circle cx="95" cy="92" r="66" fill="#5cc8ff"/><path d="M60 50q20-8 28 8t-10 26q-14 6-10 22t-14 6q-14-20-6-44 4-12 12-18zM118 40q24 4 36 26-14 4-20 18t-22 4q-10-16 6-48zM120 118q16-6 26 4-6 22-24 26-8-14-2-30z" fill="#9be35a"/><circle cx="95" cy="92" r="66" fill="none" stroke="#fff" stroke-width="4"/><path d="M28 120q60 40 150-40" stroke="#fff" stroke-width="3" stroke-dasharray="6 7" fill="none"/><path d="M166 64l18-8-6 16 6 6-10-2-6 10-1-12-12-4z" fill="#fff"/><g transform="translate(118 48)"><path d="M0 22c-12-14-16-20-16-28a16 16 0 0 1 32 0c0 8-4 14-16 28z" fill="#ff6b4a" stroke="#fff" stroke-width="3"/><circle cy="-6" r="5" fill="#fff"/></g></svg>`
+};
+function home(){
+  const hasTot=tot.some(x=>x);
+  view(`
+  <div class="hero"><h1>ثبيت جوي</h1><p>مسابقات العيلة</p></div>
+  <div class="games">
+    <button class="game g1 f" data-g="q" data-af>${ART.q}<h2>أسئلة عامة</h2><p>جاوب بسرعة وخذ نقاط زيادة</p></button>
+    <button class="game g2 f" data-g="b">${ART.b}<h2>برا السالفة</h2><p>اكشفوا اللي ما يعرف الكلمة</p></button>
+    <button class="game g3 f" data-g="c">${ART.c}<h2>خمن الدولة</h2><p>من أول تلميح = نقاط أكثر</p></button>
+  </div>
+  ${hasTot?`<div class="tot" style="justify-content:center">${P.map((p,i)=>`${p[0]} <b>${tot[i]}</b>`).join(' · ')}</div>`:''}`);
+  on_('[data-g]',b=>({q:startQuiz,b:startBS,c:startCountry})[b.dataset.g]());
+}
+
+/* ---------- عام ---------- */
+function newGame(type,list){const pl=act();G={type,pl,sc:Object.fromEntries(pl.map(i=>[i,0])),list,k:0};}
+function header(i){return `<div class="top"><div class="who">${av(i)}<span>دور ${P[i][0]}</span></div><div class="row">${G.pl.map(j=>`<span class="who" style="font-size:.8em">${av(j)}<span class="score">${G.sc[j]}</span></span>`).join('')}</div></div>`}
+function turnCard(i,sub,next){
+  view(`<div class="center">${av(i,'bigav')}<h1 class="turn">دور ${P[i][0]}</h1><p class="hint">${sub}</p><button class="go f" data-af>جاهز!</button></div>`,quitAsk);
+  on_('.go',next);
+}
+function quitAsk(){
+  const back=app.innerHTML;
+  view(`<div class="center"><h1 class="turn" style="font-size:clamp(34px,5vw,100px)">تبون تطلعون من اللعبة؟</h1><div class="row"><button class="f go" id="y">إيه، رجعني للرئيسية</button><button class="f ghost" id="n" data-af>لا، نكمل</button></div></div>`,()=>home());
+  on_('#y',home);on_('#n',()=>G&&G.resume?G.resume():home());
+}
+function results(){
+  G.pl.forEach(i=>tot[i]+=G.sc[i]);save('tot4',tot);
+  const r=[...G.pl].sort((a,b)=>G.sc[b]-G.sc[a]);
+  yay();setTimeout(confetti,50);
+  view(`<div class="center"><h1 class="turn" style="font-size:clamp(36px,5.5vw,110px)">الفايز: ${P[r[0]][0]}!</h1>
+  <div class="board">${r.map((i,n)=>`<div><span>${n+1}</span>${av(i)}<span>${P[i][0]}</span><span class="pts">${G.sc[i]}</span></div>`).join('')}</div>
+  <div class="row"><button class="go f" id="again" data-af>جولة ثانية</button><button class="f ghost" id="hm">الرئيسية</button></div></div>`,home);
+  const t=G.type;on_('#again',()=>({q:startQuiz,b:startBS,c:startCountry})[t]());on_('#hm',home);
+}
+
+/* ---------- أسئلة عامة ---------- */
+const ROUNDS=3, QT=20;
+const memU={};
+function draw(key,len,cnt){let u=memU[key];if(!u){try{u=JSON.parse(localStorage.getItem('fq_u_'+key))||[]}catch(e){u=[]}}
+  u=u.filter(i=>i<len);const all=[...Array(len).keys()];let pick=sh(all.filter(i=>!u.includes(i))).slice(0,cnt);
+  if(pick.length<cnt){const rest=sh(all.filter(i=>!pick.includes(i))).slice(0,cnt-pick.length);pick=pick.concat(rest);u=pick.slice()}else u=u.concat(pick);
+  memU[key]=u;try{localStorage.setItem('fq_u_'+key,JSON.stringify(u))}catch(e){}return pick}
+function startQuiz(){newGame('q',draw('q',QS.length,act().length*ROUNDS).map(i=>QS[i]));nextQ()}
+function nextQ(){
+  if(G.k>=G.list.length)return results();
+  const i=G.pl[G.k%G.pl.length];
+  G.resume=()=>nextQ();
+  turnCard(i,`سؤال ${G.k+1} من ${G.list.length}`,()=>askQ(i));
+}
+function askQ(i){
+  const [q,o]=G.list[G.k], ans=o[0], opts=sh(o);
+  let left=QT, done=false;
+  view(`${header(i)}<div class="bar"><i id="tb"></i></div><div class="center"><h2 class="q">${q}</h2></div>
+  <div class="opts">${opts.map((x,n)=>`<button class="f" data-o="${n}" ${n?'':'data-af'}>${x}</button>`).join('')}</div>`,quitAsk);
+  const tb=document.getElementById('tb');
+  const finish=(pick)=>{if(done)return;done=true;clearInterval(T);
+    app.querySelectorAll('[data-o]').forEach(b=>{const v=opts[+b.dataset.o];if(v===ans)b.classList.add('right');else if(b===pick)b.classList.add('wrong')});
+    if(pick&&opts[+pick.dataset.o]===ans){G.sc[i]+=10+Math.round(left/4);yay()}else boo();
+    G.k++;setTimeout(nextQ,1900)};
+  on_('[data-o]',finish);
+  T=setInterval(()=>{left--;tb.style.width=(left/QT*100)+'%';if(left<=5&&left>0)beep(900,.06);if(left<=0)finish(null)},1000);
+}
+
+/* ---------- خمن الدولة ---------- */
+function startCountry(){newGame('c',draw('c',CT.length,act().length*ROUNDS).map(i=>CT[i]));nextC()}
+function nextC(){
+  if(G.k>=G.list.length)return results();
+  const i=G.pl[G.k%G.pl.length];G.resume=()=>nextC();
+  turnCard(i,`دولة ${G.k+1} من ${G.list.length}`,()=>askC(i));
+}
+function askC(i){
+  const [name,flag,cl]=G.list[G.k];
+  const opts=sh([name,...sh(CT.filter(c=>c[0]!==name)).slice(0,3).map(c=>c[0])]);
+  let shown=1, done=false;
+  const draw=()=>{
+    view(`${header(i)}<div class="split">
+      <div><h2 style="font-size:clamp(26px,3vw,60px);margin-bottom:.4em">خمن الدولة</h2>
+      <ol class="clues">${cl.map((c,n)=>`<li class="${n<shown?'':'lock'}"><em>${n+1}</em>${n<shown?c:'تلميح مقفل'}</li>`).join('')}</ol>
+      <p class="hint">لو جاوبت صح الحين تاخذ <b class="score">${(5-shown)*10}</b> نقطة</p>
+      ${shown<4?'<button class="f ghost" id="more">تلميح ثاني</button>':''}</div>
+      <div class="opts" style="grid-template-columns:minmax(0,1fr)">${opts.map((x,n)=>`<button class="f" data-o="${n}" ${n?'':'data-af'}>${x}</button>`).join('')}</div>
+    </div>`,quitAsk);
+    on_('#more',()=>{shown++;beep(520,.08);draw();app.querySelector('#more')?.focus()});
+    on_('[data-o]',b=>{if(done)return;done=true;const ok=opts[+b.dataset.o]===name;
+      app.querySelectorAll('[data-o]').forEach(x=>{const v=opts[+x.dataset.o];if(v===name)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+      if(ok){G.sc[i]+=(5-shown)*10;yay()}else boo();
+      setTimeout(()=>{view(`<div class="center"><div class="flag">${flag}</div><h1 class="word">${name}</h1><p class="hint">${ok?'صح عليك!':'الجواب الصح'}</p><button class="go f" data-af>التالي</button></div>`,quitAsk);on_('.go',()=>{G.k++;nextC()})},1300)});
+  };
+  draw();
+}
+
+/* ---------- برا السالفة ---------- */
+function startBS(){
+  if(act().length<3){view(`<div class="center"><h1 class="turn" style="font-size:clamp(30px,4.5vw,90px)">برا السالفة تحتاج 3 لاعبين أو أكثر</h1><button class="go f" data-af>رجوع</button></div>`,home);on_('.go',home);return}
+  const cats=Object.keys(BS);
+  view(`<div class="top"><h1 class="logo" style="font-size:clamp(30px,4vw,80px)">برا السالفة</h1><span class="hint">اختاروا نوع الكلمات</span></div>
+  <div class="center"><div class="grid"><button class="f go" data-c="" data-af>عشوائي</button>${cats.map(c=>`<button class="f" data-c="${c}">${c}</button>`).join('')}</div></div>`,home);
+  on_('[data-c]',b=>{const c=b.dataset.c||sh(cats)[0];newGame('b',null);
+    G.cat=c;G.word=sh(BS[c])[0];G.out=sh(G.pl)[0];G.k=0;G.resume=()=>bsHand();bsHand()});
+}
+function bsHand(){
+  if(G.k>=G.pl.length)return bsAsk();
+  const i=G.pl[G.k];
+  view(`<div class="center">${av(i,'bigav')}<h1 class="turn" style="font-size:clamp(34px,5.5vw,110px)">سلّموا الريموت لـ${P[i][0]}</h1><p class="hint">الباقين لا يطالعون الشاشة!</p><button class="go f" data-af>اكشف كلمتي</button></div>`,quitAsk);
+  on_('.go',()=>{const isOut=i===G.out;
+    view(`<div class="center"><p class="hint">النوع: ${G.cat}</p>${isOut?'<h1 class="word out">أنت برا السالفة!</h1><p class="hint">حاول تعرف الكلمة من أسئلتهم وأجوبتهم، ولا تفضح نفسك</p>':`<p class="hint">السالفة هي</p><h1 class="word">${G.word}</h1>`}<button class="go f ghost" data-af>خبّها وكمّل</button></div>`,quitAsk);
+    on_('.go',()=>{G.k++;bsHand()})});
+}
+function bsAsk(){
+  const pl=G.pl;let pairs=[];
+  for(let r=0;r<2;r++){const o=sh(pl);o.forEach((a,n)=>pairs.push([a,o[(n+1)%o.length]]))}
+  let n=0,left=180;
+  G.resume=()=>bsAsk();
+  const draw=()=>{const [a,b]=pairs[n%pairs.length];
+    view(`<div class="top"><h2 style="font-size:clamp(24px,2.8vw,56px)">وقت الأسئلة</h2><span class="score big" id="clk" style="font-size:clamp(28px,3vw,60px)"></span></div>
+    <div class="center"><div class="row" style="align-items:center;justify-content:center;gap:1em">${av(a,'bigav')}<h1 class="turn" style="font-size:clamp(30px,4.5vw,90px)">${P[a][0]} تسأل ${P[b][0]}</h1>${av(b,'bigav')}</div>
+    <p class="hint">اسألوا سؤال عن الكلمة بدون ما تقولونها</p>
+    <div class="row"><button class="go f" id="nx" data-af>السؤال اللي بعده</button><button class="f ghost" id="vt">خلاص، نصوّت</button></div></div>`,quitAsk);
+    const clk=document.getElementById('clk');const tick=()=>{clk.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};tick();
+    T=setInterval(()=>{left--;tick();if(left<=0){beep(440,.4);bsVote()}},1000);
+    on_('#nx',()=>{n++;beep(600,.06);draw()});on_('#vt',bsVote);
+  };
+  draw();
+}
+function bsVote(){
+  G.resume=()=>bsVote();
+  view(`<div class="center"><h1 class="turn" style="font-size:clamp(32px,5vw,100px)">مين برا السالفة؟</h1><p class="hint">اتفقوا على واحد واختاروه</p>
+  <div class="grid">${G.pl.map((i,n)=>`<button class="f" data-v="${i}" ${n?'':'data-af'}><span class="who" style="justify-content:center">${av(i)}${P[i][0]}</span></button>`).join('')}</div></div>`,quitAsk);
+  on_('[data-v]',b=>{const v=+b.dataset.v,o=G.out;
+    if(v===o){G.pl.forEach(i=>{if(i!==o)G.sc[i]+=10});yay();
+      view(`<div class="center">${av(o,'bigav')}<h1 class="turn" style="font-size:clamp(32px,5vw,100px)">صدتوه! ${P[o][0]} كان برا السالفة</h1><p class="hint">كل واحد منكم ياخذ 10 نقاط. بس عنده فرصة أخيرة: لو عرف الكلمة ياخذ 15</p><button class="go f" data-af>خلّه يخمن</button></div>`,quitAsk);
+      on_('.go',bsGuess);
+    }else{G.sc[o]+=20;boo();
+      view(`<div class="center">${av(o,'bigav')}<h1 class="turn" style="font-size:clamp(30px,4.6vw,94px)">غلط! اللي برا السالفة هو ${P[o][0]}</h1><p class="hint">ياخذ 20 نقطة. السالفة كانت</p><h1 class="word">${G.word}</h1><button class="go f" data-af>النتيجة</button></div>`,quitAsk);
+      on_('.go',results);}
+  });
+}
+function bsGuess(){
+  const o=G.out,opts=sh([G.word,...sh(BS[G.cat].filter(w=>w!==G.word)).slice(0,5)]);
+  view(`<div class="center"><h1 class="turn" style="font-size:clamp(30px,4.5vw,90px)">${P[o][0]}، وش السالفة؟</h1>
+  <div class="grid">${opts.map((w,n)=>`<button class="f" data-w="${n}" ${n?'':'data-af'}>${w}</button>`).join('')}</div></div>`,quitAsk);
+  on_('[data-w]',b=>{const ok=opts[+b.dataset.w]===G.word;if(ok){G.sc[o]+=15;yay()}else boo();
+    view(`<div class="center"><p class="hint">${ok?'عرفها! ياخذ 15 نقطة':'ما عرفها. السالفة كانت'}</p><h1 class="word">${G.word}</h1><button class="go f" data-af>النتيجة</button></div>`,quitAsk);on_('.go',results)});
+}
+
+function confetti(){try{const c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+const cols=['#ffd166','#ff6b4a','#5cc8ff','#9be35a','#ff9ad5','#fff'];const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:2+Math.random()*4,r:Math.random()*6.28,s:6+Math.random()*10,c:cols[Math.random()*6|0],w:Math.random()*2-1}));
+let f=0;(function d(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=p.w;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<240)requestAnimationFrame(d);else c.remove()})()}catch(e){}}
+/* ---------- الريموت ---------- */
+function move(dir){
+  const els=[...app.querySelectorAll('.f')].filter(e=>e.offsetParent);
+  const cur=document.activeElement;
+  if(!els.includes(cur)){els[0]&&els[0].focus();return}
+  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let best=null,bs=1e9;
+  for(const e of els){if(e===cur)continue;const q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;
+    let main,side;
+    if(dir==='L'){if(dx>=-2)continue;main=-dx;side=Math.abs(dy)}
+    else if(dir==='R'){if(dx<=2)continue;main=dx;side=Math.abs(dy)}
+    else if(dir==='U'){if(dy>=-2)continue;main=-dy;side=Math.abs(dx)}
+    else{if(dy<=2)continue;main=dy;side=Math.abs(dx)}
+    const s=main+side*2.5;if(s<bs){bs=s;best=e}}
+  if(best){best.focus();best.scrollIntoView({block:'nearest'})}
+}
+document.addEventListener('keydown',e=>{
+  const k=e.key,c=e.keyCode;
+  const m={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[k]||{37:'L',39:'R',38:'U',40:'D'}[c];
+  if(m){e.preventDefault();move(m);return}
+  if(c===23||k==='Select'){e.preventDefault();document.activeElement?.click();return}
+  if(k==='Escape'||k==='Backspace'||k==='GoBack'||k==='BrowserBack'||c===4||c===461||c===10009){if(backFn){e.preventDefault();backFn()}}
+});
+window.onTvBack=()=>{if(backFn)backFn();else if(window.Android)Android.exit()};
+home();
+}
+</script>
+</body>
+</html>

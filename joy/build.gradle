@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'sa.thubait.joy'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'sa.thubait.joy'
+        minSdk 21
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+    signingConfigs {
+        release {
+            storeFile file('../app/baytak.keystore')
+            storePassword 'baytak2026'
+            keyAlias 'baytak'
+            keyPassword 'baytak2026'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
