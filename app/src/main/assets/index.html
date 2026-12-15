@@ -192,6 +192,27 @@ body.art .wx .c,body.art .wx .mx{color:#fff}
   <small>اضغط أي زر للإغلاق</small>
 </div>
 <div id="toast" role="status"></div>
+<style>
+#pop{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:24px}
+#pop .box{width:min(900px,100%);background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:26px;padding:clamp(22px,3vw,44px);text-align:center}
+#pop .kind{color:var(--acc);font-size:clamp(16px,1.5vw,26px);font-weight:800;margin-bottom:10px}
+#pop .who2{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:clamp(16px,1.4vw,24px);margin-bottom:10px}
+#pop .who2 i{width:14px;height:14px;border-radius:50%}
+#pop .txt{font-size:clamp(24px,3vw,52px);font-weight:800;line-height:1.5;margin:0 0 24px;white-space:pre-wrap;overflow-wrap:anywhere}
+#pop .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#pop .btns button{min-height:56px;padding:10px 28px;border-radius:16px;font-size:clamp(17px,1.6vw,26px);font-weight:800;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#pop .btns button.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+#pop .btns button:focus{outline:4px solid var(--acc);outline-offset:3px}
+</style>
+<div id="pop" class="hide"><div class="box" role="dialog" aria-label="تنبيه">
+  <div class="kind" id="popKind"></div>
+  <div class="who2" id="popWho"></div>
+  <p class="txt" id="popTxt"></p>
+  <div class="btns">
+    <button class="main" id="popOk">حسناً</button>
+    <button id="popHide">عدم إظهار هذه الرسالة</button>
+  </div>
+</div></div>
 
 <style>
 #wall{position:fixed;inset:0;z-index:35;background:#000;overflow:hidden;cursor:none}
@@ -314,6 +335,12 @@ body.dim #app,body.dim #bgArt{filter:brightness(.5)}
   <div id="iqs"></div>
   <div class="row"><button class="btn ghost" id="testA">جرّب شاشة الأذان</button></div>
   <div id="appsSet" class="hide"><h4>تطبيقاتي</h4><p style="margin:0;color:var(--sub);font-size:15px">اختاري التطبيقات اللي تبينها تطلع في الشاشة الرئيسية</p><div id="appsList"></div></div>
+  <h4>تنبيه رسائل البيت</h4>
+  <label>تطلع كتنبيه كل <select id="fMsgEvery"><option value="0">بدون تنبيه</option><option value="5">٥ دقائق</option><option value="10">١٠ دقائق</option><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option></select></label>
+  <h4>تذكيرات للبيت</h4>
+  <p style="margin:0;color:var(--sub);font-size:15px">تذكير يطلع كل يوم بوقت تحددينه (وقت المذاكرة، شرب الماء، موعد…)</p>
+  <div id="rems"></div>
+  <div class="row"><input type="text" id="remText" placeholder="نص التذكير"><input type="time" id="remTime"><button class="btn" id="remAdd">أضف</button></div>
   <h4>عدادات كم باقي</h4>
   <p style="margin:0;color:var(--sub);font-size:15px">رمضان والعيدين محسوبة تلقائيًا. أضف مناسباتكم: الإجازة، عيد ميلاد، سفر…</p>
   <div id="evs"></div>
@@ -330,7 +357,7 @@ const SKINS=[['sea','بحر جدة','#0d1b2a','#5fd4c4'],['palm','نخيل','#0f
 const PN={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
 const ADHKAR=[['سبحان الله وبحمده، سبحان الله العظيم','متفق عليه'],['لا حول ولا قوة إلا بالله','متفق عليه'],['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير','متفق عليه'],['سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر','رواه مسلم'],['أستغفر الله وأتوب إليه','متفق عليه'],['اللهم صلِّ وسلم على نبينا محمد','الأحزاب: ٥٦'],['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا','رواه أبو داود'],['حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم','التوبة: ١٢٩'],['ربنا آتنا في الدنيا حسنة، وفي الآخرة حسنة، وقنا عذاب النار','البقرة: ٢٠١'],['اللهم إني أسألك العفو والعافية في الدنيا والآخرة','رواه ابن ماجه'],['يا مقلّب القلوب ثبّت قلبي على دينك','رواه الترمذي'],['لا إله إلا أنت سبحانك إني كنت من الظالمين','الأنبياء: ٨٧'],['ربّ اغفر لي ولوالديّ','نوح: ٢٨'],['سبحان الله وبحمده عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته','رواه مسلم'],['ألا بذكر الله تطمئن القلوب','الرعد: ٢٨']];
 
-const DEF={family:'',city:'jeddah',skin:'sea',h12:1,secs:true,dig:'latn',dm:3,adhan:true,sound:true,pre:10,iq:{fajr:25,dhuhr:20,asr:20,maghrib:10,isha:20},msgs:[],events:[],show:{d:true,c:true,m:true,wx:true,aya:true},wIsha:true,wIdle:10,wEvery:3,hAdj:0,dim:true,art:1,fade:1,wCats:{islamic:true,nature:true,heritage:true,mine:true}};
+const DEF={family:'',city:'jeddah',skin:'sea',h12:1,secs:true,dig:'latn',dm:3,adhan:true,sound:true,pre:10,iq:{fajr:25,dhuhr:20,asr:20,maghrib:10,isha:20},msgs:[],events:[],show:{d:true,c:true,m:true,wx:true,aya:true},wIsha:true,wIdle:10,wEvery:3,msgEvery:10,reminders:[],hAdj:0,dim:true,art:1,fade:1,wCats:{islamic:true,nature:true,heritage:true,mine:true}};
 let PHOTOS=[];try{PHOTOS=JSON.parse(localStorage.getItem('baytak-photos')||'[]')}catch(e){}
 
 /* اللوحات الجدارية السعودية — رسومات SVG */
@@ -391,7 +418,7 @@ const ADHKAR_MS=[
 ];
 let S=structuredClone(DEF);
 try{const s=JSON.parse(localStorage.getItem('baytak-v1')||'null');if(s)S={...S,...s,iq:{...DEF.iq,...s.iq},show:{...DEF.show,...s.show},wCats:{...DEF.wCats,...s.wCats}}}catch(e){}
-if(S.msg&&!(S.msgs||[]).length){S.msgs=[{from:'الكل',text:S.msg,at:Date.now()}];delete S.msg}S.msgs=S.msgs||[];
+if(S.msg&&!(S.msgs||[]).length){S.msgs=[{from:'الكل',text:S.msg,at:Date.now()}];delete S.msg}S.msgs=S.msgs||[];S.reminders=S.reminders||[];
 
 const save=()=>{try{localStorage.setItem('baytak-v1',JSON.stringify(S))}catch(e){}};
 
@@ -535,6 +562,7 @@ function tick(){
   if(adhanUntil){const l=iqAt-now;if(l>0){$('aIq').textContent='الإقامة بعد';$('aCd').textContent=dur(l)}else{$('aIq').textContent='أُقيمت الصلاة';$('aCd').textContent=''}$('aDua').textContent=DUA_ADHAN;if(now>adhanUntil)hideAdhan()}
   if(wallOn){$('wClock').textContent=N((+S.h12?h:p2(h))+':'+p2(m))+(ap?' '+ap:'');$('wNext').textContent=$('nName').textContent+' بعد '+$('nCd').textContent;if(now-wallAt>=S.wEvery*60000)showScene(wi+1)}
   if(S.msgs.length>1&&now-mAt>=12000){mAt=+now;mi++;drawMsg()}else if(S.msgs.length&&now-mAt>=60000){mAt=+now;drawMsg()}
+  popTick(now);
   if(+S.art&&!wallOn&&now-homeAt>=S.wEvery*60000)homeArt(hi+1);
   document.body.classList.toggle('dim',!!S.dim&&(now>=new Date(PT.isha.getTime()+((S.iq.isha||20)+15)*60000)||now<PT.fajr));
   $('azkBtn').textContent=isEve()?'أذكار المساء':'أذكار الصباح';
@@ -551,8 +579,8 @@ $('fCity').innerHTML=Object.entries(CITIES).map(([k,v])=>`<option value="${k}">$
 $('iqs').innerHTML=['fajr','dhuhr','asr','maghrib','isha'].map(k=>`<label>الإقامة بعد أذان ${PN[k]} (دقيقة)<input type="number" min="0" max="60" data-iq="${k}"></label>`).join('');
 function drawSkins(){$('skins').innerHTML=SKINS.map(([k,n,b,a])=>`<button data-s="${k}" aria-pressed="${S.skin===k}" style="background:${b};color:${a}">${n}</button>`).join('')}
 function drawEvs(){const w=$('evs');w.innerHTML='';S.events.forEach((e,i)=>{const r=document.createElement('div');r.className='ev';const t=document.createElement('span');t.textContent=e.name+' — '+e.date;const b=document.createElement('button');b.className='btn ghost';b.textContent='حذف';b.onclick=()=>{S.events.splice(i,1);save();drawEvs();renderStatic()};r.append(t,b);w.append(r)})}
-function fill(){$('fFamily').value=S.family;$('fCity').value=S.city;$('fH12').value=S.h12;$('fSecs').checked=S.secs;$('fDig').value=S.dig;$('fShowD').checked=S.show.d;$('fShowC').checked=S.show.c;$('fShowM').checked=S.show.m;$('fShowWx').checked=S.show.wx;$('fShowAya').checked=S.show.aya;$('fDm').value=S.dm;$('fAdhan').checked=S.adhan;$('fSound').checked=S.sound;$('fPre').value=S.pre;$('fHAdj').value=S.hAdj;$('fDim').checked=S.dim;$('fArt').value=S.art;$('fFade').checked=!!+S.fade;for(const c of document.querySelectorAll('[data-wc]'))c.checked=S.wCats[c.dataset.wc];drawPh();$('fWIsha').checked=S.wIsha;$('fWIdle').value=S.wIdle;$('fWEvery').value=S.wEvery;for(const i of document.querySelectorAll('[data-iq]'))i.value=S.iq[i.dataset.iq];drawSkins();drawEvs()}
-function read(){S.family=$('fFamily').value.trim();S.city=$('fCity').value;S.h12=+$('fH12').value;S.secs=$('fSecs').checked;S.dig=$('fDig').value;S.show={d:$('fShowD').checked,c:$('fShowC').checked,m:$('fShowM').checked,wx:$('fShowWx').checked,aya:$('fShowAya').checked};S.dm=+$('fDm').value;S.adhan=$('fAdhan').checked;S.sound=$('fSound').checked;S.pre=+$('fPre').value;S.hAdj=+$('fHAdj').value;S.dim=$('fDim').checked;S.fade=$('fFade').checked?1:0;const oa=S.art;S.art=+$('fArt').value;if(oa!==S.art)setTimeout(()=>homeArt(hi));for(const c of document.querySelectorAll('[data-wc]'))S.wCats[c.dataset.wc]=c.checked;S.wIsha=$('fWIsha').checked;S.wIdle=+$('fWIdle').value;S.wEvery=+$('fWEvery').value;for(const i of document.querySelectorAll('[data-iq]'))S.iq[i.dataset.iq]=Math.max(0,+i.value||0);save();renderStatic();tick()}
+function fill(){$('fFamily').value=S.family;$('fCity').value=S.city;$('fH12').value=S.h12;$('fSecs').checked=S.secs;$('fDig').value=S.dig;$('fShowD').checked=S.show.d;$('fShowC').checked=S.show.c;$('fShowM').checked=S.show.m;$('fShowWx').checked=S.show.wx;$('fShowAya').checked=S.show.aya;$('fDm').value=S.dm;$('fAdhan').checked=S.adhan;$('fSound').checked=S.sound;$('fPre').value=S.pre;$('fHAdj').value=S.hAdj;$('fDim').checked=S.dim;$('fArt').value=S.art;$('fFade').checked=!!+S.fade;for(const c of document.querySelectorAll('[data-wc]'))c.checked=S.wCats[c.dataset.wc];drawPh();$('fWIsha').checked=S.wIsha;$('fWIdle').value=S.wIdle;$('fWEvery').value=S.wEvery;$('fMsgEvery').value=S.msgEvery;drawRems();for(const i of document.querySelectorAll('[data-iq]'))i.value=S.iq[i.dataset.iq];drawSkins();drawEvs()}
+function read(){S.family=$('fFamily').value.trim();S.city=$('fCity').value;S.h12=+$('fH12').value;S.secs=$('fSecs').checked;S.dig=$('fDig').value;S.show={d:$('fShowD').checked,c:$('fShowC').checked,m:$('fShowM').checked,wx:$('fShowWx').checked,aya:$('fShowAya').checked};S.dm=+$('fDm').value;S.adhan=$('fAdhan').checked;S.sound=$('fSound').checked;S.pre=+$('fPre').value;S.hAdj=+$('fHAdj').value;S.dim=$('fDim').checked;S.fade=$('fFade').checked?1:0;const oa=S.art;S.art=+$('fArt').value;if(oa!==S.art)setTimeout(()=>homeArt(hi));for(const c of document.querySelectorAll('[data-wc]'))S.wCats[c.dataset.wc]=c.checked;S.wIsha=$('fWIsha').checked;S.wIdle=+$('fWIdle').value;S.wEvery=+$('fWEvery').value;S.msgEvery=+$('fMsgEvery').value;for(const i of document.querySelectorAll('[data-iq]'))S.iq[i.dataset.iq]=Math.max(0,+i.value||0);save();renderStatic();tick()}
 const skipIds=['evName','evDate','fPhotos'];
 $('set').addEventListener('input',e=>{if(!skipIds.includes(e.target.id))read()});
 $('set').addEventListener('change',e=>{if(!skipIds.includes(e.target.id))read()});
@@ -626,7 +654,7 @@ function spatial(e){
   const a=document.activeElement,tag=a&&a.tagName;
   if((tag==='TEXTAREA'||tag==='INPUT'&&/text|number|date/.test(a.type))&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;
   if(tag==='SELECT'&&(e.key==='ArrowUp'||e.key==='ArrowDown')&&e.altKey)return;
-  const scope=['mdlg','set','azk'].map($).find(x=>!x.classList.contains('hide'))||document;
+  const scope=['pop','mdlg','set','azk'].map($).find(x=>!x.classList.contains('hide'))||document;
   const els=[...scope.querySelectorAll('button,input,select,textarea,[tabindex="0"]')].filter(x=>x.offsetParent&&!x.disabled&&!x.closest('.hide'));
   if(!els.length)return;
   if(!a||a===document.body||!scope.contains(a)){els[0].focus();e.preventDefault();return}
@@ -637,7 +665,38 @@ function spatial(e){
   if(best){best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'});e.preventDefault()}
 }
 /* زر الرجوع في ريموت التلفزيون (داخل تطبيق الـAPK) */
+/* نافذة التنبيه: رسائل البيت + التذكيرات */
+let popMode='',popIdx=0,lastPop=Date.now(),remFired={};
+function showPop(mode,data){
+  popMode=mode;const k=$('popKind'),w=$('popWho');
+  if(mode==='msg'){k.textContent='رسالة للبيت';w.innerHTML='';const i=document.createElement('i');i.style.background=whoColor(data.from);const b=document.createElement('span');b.textContent='من '+data.from;w.append(i,b);w.style.display='';$('popHide').style.display='';$('popHide').textContent='عدم إظهار هذه الرسالة';}
+  else{k.textContent='تذكير';w.style.display='none';$('popHide').style.display='';$('popHide').textContent='عدم إظهار هذا التذكير';}
+  $('popTxt').textContent=data.text;
+  $('pop').classList.remove('hide');$('popOk').focus();
+}
+function closePop(){$('pop').classList.add('hide');lastPop=Date.now();if(entered)document.body.focus&&document.body.focus()}
+$('popOk').onclick=closePop;
+$('popHide').onclick=()=>{
+  if(popMode==='msg'){S.msgs.splice(popIdx,1);save();mi=0;drawMsg()}
+  else if(popMode==='rem'){S.reminders.splice(popIdx,1);save();drawRems()}
+  closePop();
+};
+$('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});
+function drawRems(){const w=$('rems');if(!w)return;w.innerHTML='';S.reminders.forEach((r,i)=>{const row=document.createElement('div');row.className='ev';const t=document.createElement('span');t.textContent=r.text+' — '+r.time;const b=document.createElement('button');b.className='btn ghost';b.textContent='حذف';b.onclick=()=>{S.reminders.splice(i,1);save();drawRems()};row.append(t,b);w.append(row)})}
+if(document.getElementById('remAdd'))$('remAdd').onclick=()=>{const t=$('remText').value.trim(),tm=$('remTime').value;if(!t||!tm)return toast('اكتب نص التذكير واختر الوقت');S.reminders.push({text:t,time:tm});$('remText').value='';save();drawRems()};
+// تُستدعى من tick
+function popTick(now){
+  // لا تظهر فوق شاشات أخرى
+  if(!entered||!$('pop').classList.contains('hide'))return;
+  if(!$('adhan').classList.contains('hide')||!$('set').classList.contains('hide')||!$('azk').classList.contains('hide')||!$('mdlg').classList.contains('hide')||wallOn)return;
+  // التذكيرات حسب الوقت
+  const hm=p2(now.getHours())+':'+p2(now.getMinutes());
+  for(let i=0;i<S.reminders.length;i++){const r=S.reminders[i];const key=today+'r'+i+r.time;if(r.time===hm&&!remFired[key]){remFired[key]=1;popIdx=i;showPop('rem',r);return}}
+  // رسائل البيت كل msgEvery دقيقة
+  if(+S.msgEvery&&S.msgs.length&&now-lastPop>=S.msgEvery*60000){popIdx=popIdx%S.msgs.length;showPop('msg',S.msgs[popIdx]);const nx=(popIdx+1)%S.msgs.length;popIdx=nx;lastPop=+now;return}
+}
 window.onTvBack=()=>{lastAct=Date.now();
+  if(!$('pop').classList.contains('hide'))return closePop();
   if(!$('adhan').classList.contains('hide'))return hideAdhan();
   if(wallOn){if(!$('wPick').classList.contains('hide'))return togglePick();return closeWall()}
   if(!$('mdlg').classList.contains('hide'))return closeMsg();
