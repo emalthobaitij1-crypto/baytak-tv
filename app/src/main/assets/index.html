@@ -143,10 +143,13 @@ body.art .wx .c,body.art .wx .mx{color:#fff}
 .bottom{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.4vw,22px)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:clamp(16px,1.6vw,28px);padding:clamp(14px,1.6vw,28px)}
 body.glass .card,body.glass .prayers div,body.glass .ayah,body.glass #apps button{
-  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03)),var(--card);
-  border:1px solid rgba(255,255,255,.28);
-  box-shadow:0 10px 26px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.04)}
-body.glass .next{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05)),var(--acc);box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.5)}
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04)),var(--card);
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 10px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.05);
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+body.glass .next{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.06)),var(--acc);box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+body.jelly .card,body.jelly .prayers div,body.jelly .ayah,body.jelly .next{will-change:transform;cursor:grab;touch-action:none}
+body.jelly .card.grab,body.jelly .prayers div.grab,body.jelly .ayah.grab,body.jelly .next.grab{cursor:grabbing}
 body.glass .prayers .on{box-shadow:inset 0 0 0 2px var(--acc),inset 0 1px 0 rgba(255,255,255,.4)}
 body.glass.art .card,body.glass.art .prayers div,body.glass.art .ayah,body.glass.art #apps button{border-color:rgba(255,255,255,.3)}
 .card h3{margin:0 0 6px;font-size:clamp(14px,1.2vw,20px);color:var(--sub);font-weight:700}
@@ -310,6 +313,7 @@ body.dim #app,body.dim #bgArt{filter:brightness(.5)}
   <h4>الشكل</h4>
   <div class="sw" id="skins"></div>
   <label>شكل زجاجي للبطاقات <input type="checkbox" id="fGlass"></label>
+  <label>تأثير الجيلي عند اللمس <input type="checkbox" id="fJelly"></label>
   <label>نظام الساعة <select id="fH12"><option value="1">١٢ ساعة</option><option value="0">٢٤ ساعة</option></select></label>
   <label>إظهار الثواني <input type="checkbox" id="fSecs"></label>
   <label>تعديل التاريخ الهجري <select id="fHAdj"><option value="-1">يوم ناقص</option><option value="0">بدون تعديل</option><option value="1">يوم زايد</option></select></label>
@@ -365,7 +369,7 @@ const SKINS=[['sea','بحر جدة','#0d1b2a','#5fd4c4'],['palm','نخيل','#0f
 const PN={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
 const ADHKAR=[['سبحان الله وبحمده، سبحان الله العظيم','متفق عليه'],['لا حول ولا قوة إلا بالله','متفق عليه'],['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير','متفق عليه'],['سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر','رواه مسلم'],['أستغفر الله وأتوب إليه','متفق عليه'],['اللهم صلِّ وسلم على نبينا محمد','الأحزاب: ٥٦'],['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا','رواه أبو داود'],['حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم','التوبة: ١٢٩'],['ربنا آتنا في الدنيا حسنة، وفي الآخرة حسنة، وقنا عذاب النار','البقرة: ٢٠١'],['اللهم إني أسألك العفو والعافية في الدنيا والآخرة','رواه ابن ماجه'],['يا مقلّب القلوب ثبّت قلبي على دينك','رواه الترمذي'],['لا إله إلا أنت سبحانك إني كنت من الظالمين','الأنبياء: ٨٧'],['ربّ اغفر لي ولوالديّ','نوح: ٢٨'],['سبحان الله وبحمده عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته','رواه مسلم'],['ألا بذكر الله تطمئن القلوب','الرعد: ٢٨']];
 
-const DEF={family:'',city:'jeddah',skin:'sea',h12:1,secs:true,dig:'latn',dm:3,adhan:true,sound:true,pre:10,glass:1,iq:{fajr:25,dhuhr:20,asr:20,maghrib:10,isha:20},msgs:[],events:[],show:{d:true,c:true,m:true,wx:true,aya:true},wIsha:true,wIdle:10,wEvery:3,msgEvery:10,reminders:[],hAdj:0,dim:true,art:1,fade:1,wCats:{islamic:true,nature:true,heritage:true,mine:true}};
+const DEF={family:'',city:'jeddah',skin:'sea',h12:1,secs:true,dig:'latn',dm:3,adhan:true,sound:true,pre:10,glass:1,jelly:1,iq:{fajr:25,dhuhr:20,asr:20,maghrib:10,isha:20},msgs:[],events:[],show:{d:true,c:true,m:true,wx:true,aya:true},wIsha:true,wIdle:10,wEvery:3,msgEvery:10,reminders:[],hAdj:0,dim:true,art:1,fade:1,wCats:{islamic:true,nature:true,heritage:true,mine:true}};
 let PHOTOS=[];try{PHOTOS=JSON.parse(localStorage.getItem('baytak-photos')||'[]')}catch(e){}
 
 /* اللوحات الجدارية السعودية — رسومات SVG */
@@ -466,7 +470,7 @@ function dayDiff(iso){const [y,m,d]=iso.split('-').map(Number);const a=new Date(
 
 let today='',PT=null,PTn=null,fired={};
 function renderStatic(){
-  document.body.dataset.skin=S.skin;document.body.classList.toggle('fade',!!+S.fade);document.body.classList.toggle('glass',!!+S.glass);
+  document.body.dataset.skin=S.skin;document.body.classList.toggle('fade',!!+S.fade);document.body.classList.toggle('glass',!!+S.glass);document.body.classList.toggle('jelly',!!+S.jelly);
   $('cDhikr').classList.toggle('hide',!S.show.d);
   $('cCd').classList.toggle('hide',!S.show.c);
   $('cMsg').classList.toggle('hide',!S.show.m);
@@ -587,8 +591,8 @@ $('fCity').innerHTML=Object.entries(CITIES).map(([k,v])=>`<option value="${k}">$
 $('iqs').innerHTML=['fajr','dhuhr','asr','maghrib','isha'].map(k=>`<label>الإقامة بعد أذان ${PN[k]} (دقيقة)<input type="number" min="0" max="60" data-iq="${k}"></label>`).join('');
 function drawSkins(){$('skins').innerHTML=SKINS.map(([k,n,b,a])=>`<button data-s="${k}" aria-pressed="${S.skin===k}" style="background:${b};color:${a}">${n}</button>`).join('')}
 function drawEvs(){const w=$('evs');w.innerHTML='';S.events.forEach((e,i)=>{const r=document.createElement('div');r.className='ev';const t=document.createElement('span');t.textContent=e.name+' — '+e.date;const b=document.createElement('button');b.className='btn ghost';b.textContent='حذف';b.onclick=()=>{S.events.splice(i,1);save();drawEvs();renderStatic()};r.append(t,b);w.append(r)})}
-function fill(){$('fFamily').value=S.family;$('fCity').value=S.city;$('fH12').value=S.h12;$('fSecs').checked=S.secs;$('fDig').value=S.dig;$('fShowD').checked=S.show.d;$('fShowC').checked=S.show.c;$('fShowM').checked=S.show.m;$('fShowWx').checked=S.show.wx;$('fShowAya').checked=S.show.aya;$('fDm').value=S.dm;$('fAdhan').checked=S.adhan;$('fSound').checked=S.sound;$('fPre').value=S.pre;$('fHAdj').value=S.hAdj;$('fDim').checked=S.dim;$('fArt').value=S.art;$('fFade').checked=!!+S.fade;$('fGlass').checked=!!+S.glass;for(const c of document.querySelectorAll('[data-wc]'))c.checked=S.wCats[c.dataset.wc];drawPh();$('fWIsha').checked=S.wIsha;$('fWIdle').value=S.wIdle;$('fWEvery').value=S.wEvery;$('fMsgEvery').value=S.msgEvery;drawRems();for(const i of document.querySelectorAll('[data-iq]'))i.value=S.iq[i.dataset.iq];drawSkins();drawEvs()}
-function read(){S.family=$('fFamily').value.trim();S.city=$('fCity').value;S.h12=+$('fH12').value;S.secs=$('fSecs').checked;S.dig=$('fDig').value;S.show={d:$('fShowD').checked,c:$('fShowC').checked,m:$('fShowM').checked,wx:$('fShowWx').checked,aya:$('fShowAya').checked};S.dm=+$('fDm').value;S.adhan=$('fAdhan').checked;S.sound=$('fSound').checked;S.pre=+$('fPre').value;S.hAdj=+$('fHAdj').value;S.dim=$('fDim').checked;S.fade=$('fFade').checked?1:0;S.glass=$('fGlass').checked?1:0;const oa=S.art;S.art=+$('fArt').value;if(oa!==S.art)setTimeout(()=>homeArt(hi));for(const c of document.querySelectorAll('[data-wc]'))S.wCats[c.dataset.wc]=c.checked;S.wIsha=$('fWIsha').checked;S.wIdle=+$('fWIdle').value;S.wEvery=+$('fWEvery').value;S.msgEvery=+$('fMsgEvery').value;for(const i of document.querySelectorAll('[data-iq]'))S.iq[i.dataset.iq]=Math.max(0,+i.value||0);save();renderStatic();tick()}
+function fill(){$('fFamily').value=S.family;$('fCity').value=S.city;$('fH12').value=S.h12;$('fSecs').checked=S.secs;$('fDig').value=S.dig;$('fShowD').checked=S.show.d;$('fShowC').checked=S.show.c;$('fShowM').checked=S.show.m;$('fShowWx').checked=S.show.wx;$('fShowAya').checked=S.show.aya;$('fDm').value=S.dm;$('fAdhan').checked=S.adhan;$('fSound').checked=S.sound;$('fPre').value=S.pre;$('fHAdj').value=S.hAdj;$('fDim').checked=S.dim;$('fArt').value=S.art;$('fFade').checked=!!+S.fade;$('fGlass').checked=!!+S.glass;$('fJelly').checked=!!+S.jelly;for(const c of document.querySelectorAll('[data-wc]'))c.checked=S.wCats[c.dataset.wc];drawPh();$('fWIsha').checked=S.wIsha;$('fWIdle').value=S.wIdle;$('fWEvery').value=S.wEvery;$('fMsgEvery').value=S.msgEvery;drawRems();for(const i of document.querySelectorAll('[data-iq]'))i.value=S.iq[i.dataset.iq];drawSkins();drawEvs()}
+function read(){S.family=$('fFamily').value.trim();S.city=$('fCity').value;S.h12=+$('fH12').value;S.secs=$('fSecs').checked;S.dig=$('fDig').value;S.show={d:$('fShowD').checked,c:$('fShowC').checked,m:$('fShowM').checked,wx:$('fShowWx').checked,aya:$('fShowAya').checked};S.dm=+$('fDm').value;S.adhan=$('fAdhan').checked;S.sound=$('fSound').checked;S.pre=+$('fPre').value;S.hAdj=+$('fHAdj').value;S.dim=$('fDim').checked;S.fade=$('fFade').checked?1:0;S.glass=$('fGlass').checked?1:0;S.jelly=$('fJelly').checked?1:0;const oa=S.art;S.art=+$('fArt').value;if(oa!==S.art)setTimeout(()=>homeArt(hi));for(const c of document.querySelectorAll('[data-wc]'))S.wCats[c.dataset.wc]=c.checked;S.wIsha=$('fWIsha').checked;S.wIdle=+$('fWIdle').value;S.wEvery=+$('fWEvery').value;S.msgEvery=+$('fMsgEvery').value;for(const i of document.querySelectorAll('[data-iq]'))S.iq[i.dataset.iq]=Math.max(0,+i.value||0);save();renderStatic();tick()}
 const skipIds=['evName','evDate','fPhotos'];
 $('set').addEventListener('input',e=>{if(!skipIds.includes(e.target.id))read()});
 $('set').addEventListener('change',e=>{if(!skipIds.includes(e.target.id))read()});
@@ -673,6 +677,36 @@ function spatial(e){
   if(best){best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'});e.preventDefault()}
 }
 /* زر الرجوع في ريموت التلفزيون (داخل تطبيق الـAPK) */
+/* تأثير الجيلي: امسك البطاقة وحرّكها، ترجع ترجّرج */
+(function(){
+  const SEL='.card,.prayers div,.ayah,.next';
+  document.addEventListener('pointerdown',e=>{
+    if(!S.jelly)return;
+    const el=e.target.closest(SEL);
+    if(!el||e.target.closest('button,input,select,textarea,a'))return;
+    const sx=e.clientX,sy=e.clientY;let moved=false;
+    el.style.transition='none';el.classList.add('grab');
+    el.style.transform='scale(.97)';
+    const move=ev=>{
+      const dx=ev.clientX-sx,dy=ev.clientY-sy;
+      if(Math.hypot(dx,dy)>3)moved=true;
+      const sq=Math.min(.14,Math.hypot(dx,dy)/900);
+      const ang=Math.atan2(dy,dx);
+      el.style.transform=`translate(${dx*.28}px,${dy*.28}px) scale(${1+sq*Math.abs(Math.cos(ang))},${1+sq*Math.abs(Math.sin(ang))})`;
+    };
+    const up=()=>{
+      document.removeEventListener('pointermove',move);
+      document.removeEventListener('pointerup',up);
+      document.removeEventListener('pointercancel',up);
+      el.style.transition='transform .75s cubic-bezier(.28,1.7,.4,1)';
+      el.style.transform='';el.classList.remove('grab');
+      setTimeout(()=>{el.style.transition=''},760);
+    };
+    document.addEventListener('pointermove',move);
+    document.addEventListener('pointerup',up);
+    document.addEventListener('pointercancel',up);
+  });
+})();
 /* نافذة التنبيه: رسائل البيت + التذكيرات */
 let popMode='',popIdx=0,lastPop=Date.now(),remFired={};
 function showPop(mode,data){
