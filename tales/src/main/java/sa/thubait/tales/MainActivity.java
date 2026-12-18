@@ -9,7 +9,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/** أبواب الحكايات — قصص تفاعلية للتلفزيون */
+/** ساعة الصفر — قصص قرارات عسكرية متحركة */
 public class MainActivity extends Activity {
     private WebView web;
 
@@ -18,7 +18,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_FULLSCREEN);
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#1b1440"));
+        web.setBackgroundColor(Color.parseColor("#000000"));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);

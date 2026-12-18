@@ -23,12 +23,12 @@
 
 ---
 
-# أبواب الحكايات 🚪
+# ساعة الصفر 🎖️
 
-قصص تفاعلية للتلفزيون: تختار الباب اليمين أو اليسار وتكمل القصة. ٥ قصص تتغير كل أسبوع (تبدأ الأسابيع يوم الأحد).
+قصص قرارات عسكرية وقتالية متحركة على طريقة Detroit: مشاهد سينمائية بمؤثرات وصوت، كل قرار له وقت، وكل قصة لها ٤ إلى ٥ نهايات. ٥ قصص تتغير كل أسبوع (الأسبوع يبدأ الأحد).
 
 - القصص في `stories/stories.js`. بعد التعديل شغّل `node stories/build.js`.
 - التطبيق يقرأ `stories/stories.json` من GitHub، فالقصص الجديدة توصل بدون إعادة تثبيت.
 
 رابط التحميل في Downloader:
-`https://github.com/emalthobaitij1-crypto/baytak-tv/releases/latest/download/tales.apk`
+`https://github.com/emalthobaitij1-crypto/baytak-tv/releases/latest/download/zero-hour.apk`
