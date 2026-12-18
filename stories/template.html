@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أبواب الحكايات</title>
+<meta name="claude:search" content="أبواب الحكايات: قصص تفاعلية للأطفال على التلفزيون. تختار بالريموت الباب اليمين أو اليسار وتكمل القصة، وكل أسبوع تتغير القصص الخمس.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1440;--bg2:#2a1f5c;--ink:#fff8ec;--soft:#cfc6ff;--sun:#ffd166;--hot:#ff6b8b;--c:#7b6cff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:clamp(16px,1.6vw,32px)/1.55 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow:hidden;
+background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg) 70%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+background-image:radial-gradient(2px 2px at 12% 18%,#fff8,transparent),radial-gradient(2px 2px at 78% 12%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 30%,#fff7,transparent),radial-gradient(2px 2px at 90% 60%,#fff5,transparent),radial-gradient(1.5px 1.5px at 8% 70%,#fff6,transparent),radial-gradient(2px 2px at 60% 85%,#fff4,transparent)}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:#ffffff14;border-radius:1em;padding:.6em 1.2em;transition:transform .15s,box-shadow .15s,background .15s}
+button:focus{outline:none}
+.f:focus,.f:hover{transform:scale(1.07);box-shadow:0 0 0 .2em var(--sun),0 .6em 1.6em #0008;position:relative;z-index:2}
+#app{height:100vh;padding:clamp(14px,3vw,56px);display:flex;flex-direction:column;gap:clamp(10px,2vh,30px)}
+.fade{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(.6em)}}
+
+/* الرئيسية */
+.hero{text-align:center}
+.hero h1{font-size:clamp(46px,7.5vw,170px);color:var(--sun);text-shadow:0 .06em 0 var(--hot),0 .14em .35em #0007;animation:bob 3.4s ease-in-out infinite}
+.hero p{margin:.1em 0 0;color:var(--soft);font-size:clamp(18px,1.9vw,38px)}
+.hero .wk{display:inline-block;margin-top:.4em;padding:.2em .9em;border-radius:2em;background:#ffffff14;font-size:.85em}
+@keyframes bob{50%{transform:translateY(-.06em) rotate(-1deg)}}
+.cards{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,30px);align-items:center;padding:0 .5em}
+.card{height:min(56vh,36vw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;padding:1em .6em;border-radius:1.4em;
+background:linear-gradient(170deg,var(--k),color-mix(in srgb,var(--k) 45%,#140c33));box-shadow:inset 0 -.4em 0 #0003;position:relative;overflow:hidden}
+.card .e{font-size:clamp(50px,6.5vw,140px);line-height:1;filter:drop-shadow(0 .08em .1em #0005);transition:transform .3s}
+.card:focus .e{transform:scale(1.12) rotate(-6deg)}
+.card h3{font-size:clamp(17px,1.75vw,38px);text-align:center;text-shadow:0 .08em .2em #0006}
+.card .done{position:absolute;top:.5em;left:.6em;font-size:1.3em}
+.card .n{position:absolute;top:.5em;right:.7em;font-weight:700;opacity:.7}
+.foot{text-align:center;color:var(--soft);font-size:.8em}
+
+/* القصة */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.bar h2{font-size:clamp(22px,2.4vw,52px);color:var(--sun)}
+.steps{display:flex;gap:.35em}.steps i{width:.7em;height:.7em;border-radius:50%;background:#fff3}.steps i.on{background:var(--sun)}
+.scene{display:flex;align-items:center;gap:clamp(14px,2.5vw,50px);background:#00000030;border-radius:1.4em;padding:clamp(12px,2vw,36px) clamp(16px,2.6vw,50px)}
+.scene .e{font-size:clamp(70px,9vw,200px);line-height:1;flex:none;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.scene p{margin:0;font-size:clamp(20px,2.3vw,50px);line-height:1.6}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.doors{flex:1;display:flex;justify-content:center;gap:clamp(30px,10vw,240px);align-items:stretch;min-height:0}
+.door{background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:.4em;width:min(30vw,26vh*1.2);border-radius:1em}
+.door:focus,.door:hover{box-shadow:none}
+.frame{position:relative;width:100%;flex:1;min-height:0;aspect-ratio:3/4.6;max-height:44vh;border-radius:48% 48% .4em .4em/28% 28% .4em .4em;
+background:#0b0620;box-shadow:0 0 0 .35em #6b4a2b,0 0 0 .55em #3d2817,0 1em 2em #0008;perspective:900px;overflow:visible}
+.frame .light{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 60%,#fff6c8,#ffd166 30%,#ff9f1c00 75%);opacity:0;transition:opacity .5s}
+.panel{position:absolute;inset:0;border-radius:inherit;background:var(--dc);transform-origin:var(--hinge);transition:transform .7s cubic-bezier(.5,0,.3,1);
+box-shadow:inset 0 0 0 .3em #0002;display:grid;grid-template-rows:1fr 1fr;padding:12% 14%;gap:8%}
+.panel::before,.panel::after{content:"";border-radius:.4em;box-shadow:inset 0 0 0 .22em #0003;background:#ffffff10}
+.knob{position:absolute;top:56%;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#e0a400);box-shadow:0 .1em .2em #0006}
+.door.r .knob{left:12%}.door.l .knob{right:12%}
+.door.r .panel{--hinge:right center}.door.l .panel{--hinge:left center}
+.door:focus .frame{box-shadow:0 0 0 .35em var(--sun),0 0 0 .55em #3d2817,0 0 2.4em var(--sun)}
+.door:focus .panel{transform:rotateY(var(--peek))}
+.door.r{--peek:10deg}.door.l{--peek:-10deg}
+.door.open .panel{transform:rotateY(calc(var(--peek)*10.5))}
+.door.open .light{opacity:1}
+.dl{font-weight:700;color:var(--sun);font-size:clamp(18px,1.9vw,40px)}
+.dd{color:var(--soft);text-align:center;font-size:clamp(15px,1.5vw,32px);line-height:1.3;min-height:2.6em}
+.door:focus .dd{color:var(--ink)}
+
+/* النهاية */
+.end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,1.6vh,26px)}
+.end .e{font-size:clamp(90px,13vw,280px);line-height:1;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.end h1{font-size:clamp(40px,6vw,130px);color:var(--sun);text-shadow:0 .06em 0 var(--hot)}
+.end p{margin:0;max-width:32em;font-size:clamp(20px,2.3vw,50px)}
+.btns{display:flex;gap:1em;flex-wrap:wrap;justify-content:center;margin-top:.4em}
+.btns button{font-size:clamp(17px,1.8vw,38px);background:#ffffff1c}
+.btns button.main{background:var(--sun);color:#2a1a00;font-weight:700}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const EMBED=/*STORIES*/null;
+const REMOTE='https://raw.githubusercontent.com/emalthobaitij1-crypto/baytak-tv/main/stories/stories.json';
+const EPOCH=Date.UTC(2026,11,13); // الأحد ١٣ ديسمبر ٢٠٢٦ = بداية الأسبوع الأول
+const app=document.getElementById('app');
+let DATA=EMBED, backFn=null, cur=null;
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const cached=ls.get('stories_remote',null); if(valid(cached))DATA=cached;
+function valid(d){return d&&Array.isArray(d.weeks)&&d.weeks.length&&d.weeks.every(w=>Array.isArray(w)&&w.length)}
+function weekInfo(){const n=new Date();const days=Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-EPOCH)/864e5);
+  const wk=Math.floor(days/7);const len=DATA.weeks.length;return{wk,idx:((wk%len)+len)%len,left:7-(((days%7)+7)%7)}}
+function stories(){return DATA.weeks[weekInfo().idx]}
+function doneKey(){return 'stories_done_'+weekInfo().wk}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let AC=null;function beep(f,d,t){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function creak(){beep(180,.35,'sawtooth');setTimeout(()=>beep(260,.25,'triangle'),180)}
+function tada(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.25,'triangle'),i*120))}
+function boing(){beep(300,.15,'square');setTimeout(()=>beep(200,.25,'square'),130)}
+
+function view(html,back){backFn=back||null;app.innerHTML='<div class="fade" style="display:contents">'+html+'</div>';
+  const el=app.querySelector('[data-af]')||app.querySelector('.f');el&&el.focus()}
+function on(sel,fn){app.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>fn(b)))}
+function daysWord(n){return n===1?'يوم واحد':n===2?'يومين':n+' أيام'}
+
+function home(){
+  const st=stories(),w=weekInfo(),done=ls.get(doneKey(),[]);
+  document.documentElement.style.setProperty('--c','#7b6cff');
+  const last=ls.get('stories_last',0);
+  view(`<div class="hero"><h1>أبواب الحكايات</h1><p>اختر قصة، وبعدين اختر: الباب اليمين ولا الباب اليسار؟ 🚪</p>
+    <span class="wk">قصص هذا الأسبوع · تتجدد بعد ${daysWord(w.left)}</span></div>
+  <div class="cards">${st.map((s,i)=>`<button class="card f" data-i="${i}" ${i===last?'data-af':''} style="--k:${s[2]}">
+    <span class="n">${i+1}</span>${done.includes(i)?'<span class="done">⭐</span>':''}<span class="e">${s[1]}</span><h3>${esc(s[0])}</h3></button>`).join('')}</div>
+  <div class="foot">${done.length?`جمعتوا ${done.length} من 5 نجوم هالأسبوع`:'اجمعوا نجمة من كل قصة ⭐'}</div>`,null);
+  on('.card',b=>{const i=+b.dataset.i;ls.set('stories_last',i);beep(660,.1);start(i)});
+}
+
+function start(i){cur={i,s:stories()[i],hist:[]};node('s')}
+function node(id,fromBack){
+  const s=cur.s,N=s[3][id];document.documentElement.style.setProperty('--c',s[2]);
+  if(!fromBack&&id==='s')cur.hist=[];
+  cur.id=id;
+  if(N.length===3)return ending(N);
+  const depth=cur.hist.length;
+  view(`<div class="bar"><h2>${s[1]} ${esc(s[0])}</h2><div class="steps">${[0,1,2].map(k=>`<i class="${k<=depth?'on':''}"></i>`).join('')}</div></div>
+  <div class="scene"><span class="e">${N[0]}</span><p>${esc(N[1])}</p></div>
+  <div class="doors">
+    ${door('r','الباب اليمين ➡️',N[2],N[3],'#c0392b')}
+    ${door('l','⬅️ الباب اليسار',N[4],N[5],'#2e86de')}
+  </div>`,()=>{if(cur.hist.length)node(cur.hist.pop(),true);else home()});
+  // ألوان أبواب مختلفة لكل مرحلة
+  const pal=[['#d35400','#16a085'],['#8e44ad','#c0392b'],['#27ae60','#2980b9'],['#e67e22','#9b59b6']];
+  const p=pal[(cur.i+depth)%pal.length];
+  app.querySelector('.door.r .panel').style.setProperty('--dc',p[0]);
+  app.querySelector('.door.l .panel').style.setProperty('--dc',p[1]);
+  let busy=false;
+  on('.door',b=>{if(busy)return;busy=true;creak();b.classList.add('open');
+    setTimeout(()=>{cur.hist.push(id);node(b.dataset.go)},850)});
+}
+function door(side,label,desc,go,c){return `<button class="door f ${side}" data-go="${go}" ${side==='r'?'data-af':''}>
+  <span class="frame"><span class="light"></span><span class="panel" style="--dc:${c}"><span class="knob"></span></span></span>
+  <span class="dl">${label}</span><span class="dd">${esc(desc)}</span></button>`}
+
+function ending(N){
+  const win=N[2]==='win',s=cur.s;
+  if(win){const d=ls.get(doneKey(),[]);if(!d.includes(cur.i)){d.push(cur.i);ls.set(doneKey(),d)}tada();setTimeout(confetti,80)}else boing();
+  const prev=cur.hist[cur.hist.length-1];
+  view(`<div class="end"><span class="e">${N[0]}</span><h1>${win?'فزت! ⭐':'أوووه! 🙈'}</h1><p>${esc(N[1])}</p>
+  <div class="btns">${win
+    ?`<button class="f main" data-a="home" data-af>قصة ثانية 📚</button><button class="f" data-a="again">العبها من جديد 🔁</button>`
+    :`<button class="f main" data-a="back" data-af>ارجع وجرّب الباب الثاني 🚪</button><button class="f" data-a="again">من البداية 🔁</button><button class="f" data-a="home">القصص 📚</button>`}</div></div>`,
+  ()=>node(cur.hist.pop(),true));
+  on('[data-a]',b=>{const a=b.dataset.a;beep(600,.08);if(a==='home')home();else if(a==='again')node('s');else node(cur.hist.pop(),true)});
+}
+
+function confetti(){try{const c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+const cols=['#ffd166','#ff6b8b','#5cc8ff','#9be35a','#c39bff','#fff'];const ps=Array.from({length:150},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,v:2+Math.random()*4,r:Math.random()*6.28,s:6+Math.random()*10,c:cols[Math.random()*6|0],w:Math.random()*2-1}));
+let f=0;(function d(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=p.w;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<240)requestAnimationFrame(d);else c.remove()})()}catch(e){}}
+
+/* الريموت */
+function move(dir){
+  const els=[...app.querySelectorAll('.f')];const a=document.activeElement;
+  if(!els.includes(a)){els[0]&&els[0].focus();return}
+  const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bd=1e9;
+  for(const e of els){if(e===a)continue;const q=e.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy;
+    const ok=dir==='l'?x<-5:dir==='r'?x>5:dir==='u'?y<-5:y>5;if(!ok)continue;
+    const d=(dir==='l'||dir==='r')?Math.abs(x)+Math.abs(y)*3:Math.abs(y)+Math.abs(x)*3;if(d<bd){bd=d;best=e}}
+  if(best){best.focus();beep(440,.05)}
+}
+document.addEventListener('keydown',e=>{
+  const k=e.key;const m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[k];
+  if(m){e.preventDefault();move(m)}
+  else if(k==='Enter'||k===' '){const a=document.activeElement;if(a&&a.classList.contains('f')){e.preventDefault();a.click()}}
+  else if(k==='Escape'||k==='Backspace'||k==='GoBack'||k==='BrowserBack'){e.preventDefault();onTvBack()}
+});
+window.onTvBack=()=>{if(backFn)backFn();else if(window.Android)Android.exit()};
+
+home();
+// تحديث القصص من النت (لو أضفنا قصص جديدة ما تحتاجون تنزلون التطبيق من جديد)
+try{const ctl=window.AbortController?new AbortController():null;ctl&&setTimeout(()=>ctl.abort(),6000);
+fetch(REMOTE+'?t='+Date.now(),ctl?{signal:ctl.signal}:{}).then(r=>r.ok?r.json():null).then(d=>{
+  if(!valid(d))return;const changed=JSON.stringify(d)!==JSON.stringify(DATA);ls.set('stories_remote',d);DATA=d;
+  if(changed&&app.querySelector('.cards'))home();}).catch(()=>{})}catch(e){}
+</script>
+</body>
+</html>

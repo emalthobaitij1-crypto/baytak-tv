@@ -20,3 +20,15 @@
 
 رابط التحميل في Downloader:
 `https://github.com/emalthobaitij1-crypto/baytak-tv/releases/latest/download/thubait-joy.apk`
+
+---
+
+# أبواب الحكايات 🚪
+
+قصص تفاعلية للتلفزيون: تختار الباب اليمين أو اليسار وتكمل القصة. ٥ قصص تتغير كل أسبوع (تبدأ الأسابيع يوم الأحد).
+
+- القصص في `stories/stories.js`. بعد التعديل شغّل `node stories/build.js`.
+- التطبيق يقرأ `stories/stories.json` من GitHub، فالقصص الجديدة توصل بدون إعادة تثبيت.
+
+رابط التحميل في Downloader:
+`https://github.com/emalthobaitij1-crypto/baytak-tv/releases/latest/download/tales.apk`

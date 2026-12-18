@@ -18,11 +18,12 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Build APK
-        run: gradle :app:assembleRelease :joy:assembleRelease
+        run: gradle :app:assembleRelease :joy:assembleRelease :tales:assembleRelease
       - name: Rename
         run: |
           cp app/build/outputs/apk/release/app-release.apk baytak.apk
           cp joy/build/outputs/apk/release/joy-release.apk thubait-joy.apk
+          cp tales/build/outputs/apk/release/tales-release.apk tales.apk
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
@@ -32,3 +33,4 @@ jobs:
           files: |
             baytak.apk
             thubait-joy.apk
+            tales.apk
